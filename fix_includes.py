@@ -2388,11 +2388,11 @@ def main(argv):
   parser.add_argument('--noblank_lines', action='store_false',
                       dest='blank_lines')
 
-  parser.add_argument('--comments', action='store_true', default=False,
+  parser.add_argument('--comments', action='store_true',
                       help='Put comments after the #include lines')
   parser.add_argument('--nocomments', action='store_false', dest='comments')
 
-  parser.add_argument('--update_comments', action='store_true', default=False,
+  parser.add_argument('--update_comments', action='store_true',
                       help=('Replace \'why\' comments with the ones provided by'
                             ' IWYU'))
   parser.add_argument('--noupdate_comments', action='store_false',
@@ -2404,7 +2404,7 @@ def main(argv):
   parser.add_argument('--nosafe_headers', action='store_false',
                       dest='safe_headers')
 
-  parser.add_argument('--reorder', action='store_true', default=False,
+  parser.add_argument('--reorder', action='store_true',
                       help=('Re-order lines relative to other similar lines '
                             '(e.g. headers relative to other headers)'))
   parser.add_argument('--noreorder', action='store_false', dest='reorder',
@@ -2415,21 +2415,21 @@ def main(argv):
                       help=('Just sort #includes of files listed on cmdline;'
                             ' do not add or remove any #includes'))
 
-  parser.add_argument('-n', '--dry_run', action='store_true', default=False,
+  parser.add_argument('-n', '--dry_run', action='store_true',
                       help=('Do not actually edit any files; just print diffs.'
                             ' Return code is 0 if no changes are needed,'
                             ' else min(the number of files that would be'
                             ' modified, 100)'))
 
-  parser.add_argument('--ignore_re', default=None,
+  parser.add_argument('--ignore_re',
                       help=('%(prog)s will skip editing any file whose name'
                             ' matches this regular expression.'))
 
-  parser.add_argument('--only_re', default=None,
+  parser.add_argument('--only_re',
                       help=('%(prog)s will skip editing any file whose name'
                             ' does not match this regular expression.'))
 
-  parser.add_argument('--separate_project_includes', default=None,
+  parser.add_argument('--separate_project_includes',
                       help=('Sort #includes for current project separately'
                             ' from all other #includes.  This flag specifies'
                             ' the root directory of the current project.'
@@ -2439,7 +2439,6 @@ def main(argv):
                             ' will be sorted with other non-system #includes.'))
 
   parser.add_argument('-m', '--keep_iwyu_namespace_format', action='store_true',
-                      default=False,
                       help=('Keep forward-declaration namespaces in IWYU format'
                             ', eg. namespace n1 { namespace n2 { class c1; } }.'
                             ' Do not convert to "normalized" Google format: '
@@ -2448,7 +2447,7 @@ def main(argv):
   parser.add_argument('--nokeep_iwyu_namespace_format', action='store_false',
                       dest='keep_iwyu_namespace_format')
 
-  parser.add_argument('--basedir', '-p', default=None,
+  parser.add_argument('--basedir', '-p',
                       help=('Specify the base directory. fix_includes will '
                             'interpret non-absolute filenames relative to this '
                             'path.'))
