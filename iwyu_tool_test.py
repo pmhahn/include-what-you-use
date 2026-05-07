@@ -16,10 +16,7 @@ import inspect
 import unittest
 import iwyu_tool
 
-try:
-    from cStringIO import StringIO
-except ImportError:
-    from io import StringIO
+from io import StringIO
 
 
 class MockProcess(object):

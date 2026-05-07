@@ -9,8 +9,6 @@
 #
 ##===----------------------------------------------------------------------===##
 
-from __future__ import print_function
-
 """Test for fix_includes.py
 
 Test test test!
@@ -18,10 +16,7 @@ Test test test!
 
 __author__ = 'csilvers@google.com (Craig Silverstein)'
 
-try:
-    from cStringIO import StringIO
-except ImportError:
-    from io import StringIO
+from io import StringIO
 
 import re
 import sys

@@ -9,8 +9,6 @@
 #
 ##===----------------------------------------------------------------------===##
 
-from __future__ import print_function
-
 """Update files with the 'correct' #include and forward-declare lines.
 
 Given the output of include_what_you_use on stdin -- when run at the
@@ -155,12 +153,6 @@ _BARRIER_INCLUDES = re.compile(r'^\s*#\s*include\s+(<linux/)')
 # Please keep this in sync with source_extensions in iwyu_path_util.cc.
 _SOURCE_EXTENSIONS = [".c", ".C", ".cc", ".CC", ".cxx", ".CXX",
                       ".cpp", ".CPP", ".c++", ".C++", ".cp"]
-
-
-# Adapt Python 2 iterators to Python 3 syntax
-if sys.version_info[0] < 3:
-  def next(i):
-    return i.next()
 
 
 class OrderedSet(object):
