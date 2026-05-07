@@ -62,7 +62,6 @@ import argparse
 import os
 import re
 import sys
-from collections import OrderedDict
 
 _EPILOG = """\
 Reads the output from include-what-you-use on stdin -- run with --v=1 (default)
@@ -160,14 +159,13 @@ class OrderedSet:
   (naive) set implementation preserves order to avoid that problem. """
   def __init__(self, iterable=None):
     iterable = iterable or []
-    self.storage = OrderedDict((a, None) for a in iterable)
+    self.storage = dict.fromkeys(iterable)
 
   def add(self, value):
     self.storage[value] = None
 
   def intersection_update(self, other):
-    self.storage = OrderedDict(
-        (k, None) for k in self.storage if k in other.storage)
+    self.storage = dict.fromkeys(k for k in self.storage if k in other.storage)
 
   def update(self, other):
     self.storage.update(other.storage)
@@ -235,7 +233,7 @@ class IWYUOutputRecord:
     # has put next to the #include.  This holds both 'to-add' and
     # 'to-keep' #includes.  If flags.comments is False, the comments
     # are removed before adding to this list.
-    self.full_include_lines = OrderedDict()
+    self.full_include_lines = {}
 
   def Merge(self, other):
     """Merges other with this one.  They must share a filename.
@@ -2293,8 +2291,7 @@ def ProcessIWYUOutput(f, files_to_process, flags, cwd):
 
   # First collect all the iwyu data from stdin.
 
-  # Maintain sort order by using OrderedDict instead of dict
-  iwyu_output_records = OrderedDict()  # IWYUOutputRecords keyed by filename
+  iwyu_output_records = {}  # IWYUOutputRecords keyed by filename
   while True:
     iwyu_output_parser = IWYUOutputParser()
     try:
