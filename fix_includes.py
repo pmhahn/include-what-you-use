@@ -586,7 +586,7 @@ def _ReadFile(filename, fileinfo):
       # The lines we add will have the linesep determined by
       # FileInfo.
       return content.decode(fileinfo.encoding).splitlines(True)
-  except (IOError, OSError) as why:
+  except OSError as why:
     print("Skipping '%s': %s" % (filename, why))
   return None
 
@@ -599,7 +599,7 @@ def _WriteFile(filename, fileinfo, file_lines):
       content = ''.join(file_lines)
       content = content.encode(fileinfo.encoding)
       f.write(content)
-  except (IOError, OSError) as why:
+  except OSError as why:
     print("Error writing '%s': %s" % (filename, why))
 
 
