@@ -19,7 +19,7 @@ import iwyu_tool
 from io import StringIO
 
 
-class MockProcess(object):
+class MockProcess:
     def __init__(self, block, content, returncode):
         self.content = content
         self.complete_ts = time.time() + block
@@ -58,7 +58,7 @@ class MockInvocation(iwyu_tool.Invocation):
                            self._will_returncode)
 
 
-class MockIwyuToolMain(object):
+class MockIwyuToolMain:
     """ Replacement for iwyu_tool.main to capture parsed arguments. """
     def __init__(self):
         if hasattr(inspect, 'getfullargspec'):

@@ -96,7 +96,7 @@ def find_license_header(lines, two):
     return i
 
 
-class File(object):
+class File:
     """ Base class for a source file with a license header
 
     Do not use directly, instead use File.parse to instantiate a more derived
