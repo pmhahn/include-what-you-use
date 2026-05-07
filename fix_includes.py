@@ -1508,7 +1508,7 @@ def _GetNamespaceLevelReorderSpans(file_lines):
           namespace_reorder_spans[' '.join(namespace_prefixes)] = (
             line_info.reorder_span)
 
-      elif line_info.type == None:
+      elif line_info.type is None:
         break
 
       else:
